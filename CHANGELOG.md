@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1
+
+- **Fixes wrong motion for a coordinate declared as `Length`.** In 1.2.0 and earlier,
+  a coordinate such as `\defvar{x}{Length}{m}` was held at 1.0 inside the equations of
+  motion in damped systems, and in any system run with the adaptive integrator. The
+  motion was wrong and no error was shown. If you have a worksheet like that, run it
+  again. Coordinates declared as `Position` or `Angle`, and all the built-in examples,
+  were not affected. The fault was in MechanicsDSL; this version requires 2.2.1, which
+  fixes it.
+
 ## 1.2.0 (November 2026)
 
 - **Energy is now conserved over long runs.** Conservative systems are integrated with a

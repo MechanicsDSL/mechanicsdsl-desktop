@@ -31,6 +31,10 @@ plots of the motion and its energy, and standalone simulation code in twelve lan
 
 ## Download
 
+**If you have version 1.2.0 or earlier, update.** Those versions gave the wrong motion,
+without an error, for some systems with a coordinate declared as `Length`; the
+[changelog](CHANGELOG.md) says which.
+
 From the [latest release](../../releases/latest):
 
 - **Windows 10 or 11** (64-bit): `MechanicsDSL-Studio-<version>-windows.zip`. Extract it
@@ -58,7 +62,8 @@ From the [latest release](../../releases/latest):
 ```
 
 The Reference tab lists every command. Angles in a pendulum chain are measured from the
-downward vertical, with lengths named `l1`, `l2`, … (or `l`).
+downward vertical, with lengths named `l1`, `l2`, … (or `l`). Write starting values with
+`=`; a colon there is not understood, and the system starts from zero.
 
 Shortcuts use Ctrl on Windows and ⌘ on a Mac.
 
@@ -92,7 +97,8 @@ python -m pytest -q tests
 
 The tests run every example, check energy conservation and a pendulum's period against
 the closed form, cover Hamiltonian systems, syntax errors and all twelve code generators,
-and check that a running computation can be stopped.
+check a coordinate declared as `Length` against the closed form, and check that a running
+computation can be stopped.
 
 ## Building
 

@@ -150,3 +150,25 @@ def test_choosing_adaptive_is_respected(engine):
     r = engine.run(ex["source"], dict(ex["settings"], integrator="adaptive"))
     assert r["simulation"]["integrator"] == "adaptive"
     assert r["energy"]["max_relative_drift"] < 1e-7
+
+
+@pytest.mark.parametrize("force, integrator", [("", "adaptive"), (r"\force{-b*\dot{x}}", "auto")])
+def test_a_coordinate_declared_as_length_moves(engine, force, integrator):
+    """MechanicsDSL before 2.2.1 held a coordinate declared as Length at 1.0 inside the
+    equations of motion and still reported success. Studio 1.2.0 was built on it, and
+    gave the wrong motion for damped systems and for the adaptive integrator."""
+    b = 0.5 if force else 0.0
+    r = engine.run(r"""
+\system{spring}
+\defvar{x}{Length}{m}
+\parameter{m}{1.0}{kg}
+\parameter{k}{4.0}{N/m}
+\parameter{b}{0.5}{N*s/m}
+\lagrangian{\frac{1}{2}*m*\dot{x}^2 - \frac{1}{2}*k*x^2}
+""" + force + r"""
+\initial{x=0.5, x_dot=0.0}
+""", {"t_end": 1.5, "integrator": integrator})
+    assert r["ok"], r.get("error")
+    w = math.sqrt(4.0 - b * b / 4)
+    exact = 0.5 * math.exp(-b * 1.5 / 2) * (math.cos(w * 1.5) + b / (2 * w) * math.sin(w * 1.5))
+    assert series(r, "x")[-1] == pytest.approx(exact, abs=1e-5)

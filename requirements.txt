@@ -1,2 +1,2 @@
-mechanicsdsl-core>=2.1.4
+mechanicsdsl-core>=2.2.1
 pywebview>=5.0
