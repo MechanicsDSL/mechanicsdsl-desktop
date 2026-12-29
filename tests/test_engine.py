@@ -200,3 +200,17 @@ def test_unblock_removes_the_zone_mark_from_dlls(tmp_path, monkeypatch):
     done = unblock_bundled_assemblies(str(tmp_path))
     assert removed == [str(tmp_path / "pythonnet" / "runtime" / "Python.Runtime.dll") + ":Zone.Identifier"]
     assert len(done) == 1
+
+
+def test_a_misspelt_command_is_an_error():
+    r = Engine().run(r"""
+\system{spring}
+\defvar{x}{Position}{m}
+\parameter{m}{1.0}{kg}
+\parameter{k}{4.0}{N/m}
+\lagrangian{\frac{1}{2}*m*\dot{x}^2 - \frac{1}{2}*k*x^2}
+\forse{-0.5*\dot{x}}
+\initial{x=0.5, x_dot=0.0}
+""", {"t_end": 1.0})
+    assert not r["ok"]
+    assert "forse" in str(r["error"])

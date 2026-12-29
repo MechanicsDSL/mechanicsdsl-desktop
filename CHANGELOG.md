@@ -7,8 +7,13 @@
   motion in damped systems, and in any system run with the adaptive integrator. The
   motion was wrong and no error was shown. If you have a worksheet like that, run it
   again. Coordinates declared as `Position` or `Angle`, and all the built-in examples,
-  were not affected. The fault was in MechanicsDSL; this version requires 2.2.1, which
-  fixes it.
+  were not affected.
+- **A mistake in a system is now an error.** A statement that could not be read, such as a
+  misspelt `\force`, or `\initial{theta: 0.5}` with a colon, was skipped, and the rest was
+  simulated as if nothing were wrong. The worksheet now says what is wrong and on which
+  line.
+
+Both faults were in MechanicsDSL; this version requires 2.2.2, which fixes them.
 
 ## 1.2.0 (November 2026)
 

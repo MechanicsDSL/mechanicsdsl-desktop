@@ -63,7 +63,7 @@ From the [latest release](../../releases/latest):
 
 The Reference tab lists every command. Angles in a pendulum chain are measured from the
 downward vertical, with lengths named `l1`, `l2`, … (or `l`). Write starting values with
-`=`; a colon there is not understood, and the system starts from zero.
+`=`, not a colon.
 
 Shortcuts use Ctrl on Windows and ⌘ on a Mac.
 

@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Noah Parsons" }]
-dependencies = ["mechanicsdsl-core>=2.2.1", "pywebview>=5.0"]
+dependencies = ["mechanicsdsl-core>=2.2.2", "pywebview>=5.0"]
 
 [project.optional-dependencies]
 test = ["pytest"]
